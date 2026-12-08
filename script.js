@@ -82,3 +82,24 @@ document.addEventListener('click', function(e) {
     document.querySelectorAll('.nav-dropdown.open').forEach(d => d.classList.remove('open'));
   }
 });
+
+
+// Hide contacts bar on mobile when scrolling down
+(function () {
+  const header = document.querySelector('.header');
+  if (!header) return;
+  let lastY = 0;
+  const onScroll = () => {
+    const y = window.scrollY || window.pageYOffset;
+    if (window.innerWidth <= 992) {
+      if (y > 40) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+    lastY = y;
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+})();
