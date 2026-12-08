@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Услуги · ПроСерт</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .content-block { margin-bottom: 40px; }
+    .content-block h2 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      color: var(--text);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .content-block h3 {
+      font-size: 18px;
+      color: var(--text);
+      margin: 24px 0 12px;
+    }
+    .content-block p {
+      color: var(--text-muted);
+      font-size: 15.5px;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+    .content-block ul, .content-block ol {
+      padding-left: 22px;
+      margin-bottom: 16px;
+      color: var(--text-muted);
+    }
+    .content-block li {
+      margin-bottom: 8px;
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    .content-block ul { list-style: disc; }
+    .content-block ol { list-style: decimal; }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0 28px;
+      background: var(--bg-card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .compare-table th, .compare-table td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text-muted);
+    }
+    .compare-table th {
+      background: rgba(255,255,255,0.04);
+      font-weight: 600;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .compare-table tr:last-child td { border-bottom: none; }
+    .error-cards {
+      display: grid;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .error-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid #ef4444;
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .error-card strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+    .error-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 16px 18px;
+      background: transparent;
+      border: none;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: inherit;
+    }
+    .faq-q:hover { background: rgba(255,255,255,0.03); }
+    .faq-q span { font-size: 18px; color: var(--text-muted); transition: transform 0.2s; }
+    .faq-item.open .faq-q span { transform: rotate(45deg); }
+    .faq-a {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .faq-item.open .faq-a { display: block; }
+    .cta-inline {
+      background: var(--accent-soft);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 14px;
+      padding: 28px;
+      text-align: center;
+      margin: 36px 0;
+    }
+    .cta-inline h3 {
+      font-size: 18px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .cta-inline p {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-size: 15px;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0 24px;
+    }
+    .product-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .product-item strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+    .steps-list {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+    }
+    .steps-list li {
+      position: relative;
+      padding: 16px 16px 16px 60px;
+      margin-bottom: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      list-style: none;
+      color: var(--text-muted);
+    }
+    .steps-list li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      width: 32px;
+      height: 32px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .steps-list li strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 20px 0 28px;
+      padding: 16px 20px;
+      background: var(--bg-card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .meta-bar span {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .meta-bar strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    @media (max-width: 700px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .compare-table { font-size: 13px; }
+      .compare-table th, .compare-table td { padding: 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <div>Центр сертификации и госрегистрации · с 2017 года</div>
+        <div class="header-contacts">
+          <a href="tel:+375298971821">+375 (29) 897-18-21 (РБ)</a>
+          <a href="tel:+79223300383">+7 (922) 330-03-83 (РФ)</a>
+          <div class="social-icons">
+            <a href="https://t.me/" title="Telegram" target="_blank" rel="noopener">Telegram</a>
+            <a href="https://wa.me/375298971821" title="WhatsApp" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="viber://chat?number=%2B375298971821" title="Viber">Viber</a>
+          </div>
+        </div>
+      </div>
+      <div class="header-main">
+        <a href="index.html" class="logo">ПроСерт <span>Центр сертификации и госрегистрации · с 2017 года</span></a>
+        <nav class="nav">
+          <div class="nav-dropdown">
+            <a href="#">Услуги ▾</a>
+            <div class="nav-dropdown-content">
+              <a href="service.html?type=declaration">Декларирование ТР ТС</a>
+              <a href="service.html?type=certification">Сертификация ТР ТС и НСПС</a>
+              <a href="service.html?type=sgr">СГР / Госрегистрация</a>
+              <a href="nsps.html">Национальная сертификация РБ</a>
+              <a href="tech-docs.html">Техническая документация</a>
+            </div>
+          </div>
+          <a href="guide.html">Гид по документам</a>
+          <a href="prices.html">Цены</a>
+          <a href="contacts.html">Контакты</a>
+        </nav>
+        <a href="index.html#final-form" class="btn btn-sm">Подобрать документ</a>
+        <button class="burger" aria-label="Меню" onclick="toggleMobileNav()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-panel">
+      <button class="mobile-nav-close" onclick="toggleMobileNav()">×</button>
+      <a href="service.html?type=declaration" onclick="toggleMobileNav()">Декларирование ТР ТС</a>
+      <a href="service.html?type=certification" onclick="toggleMobileNav()">Сертификация</a>
+      <a href="service.html?type=sgr" onclick="toggleMobileNav()">СГР / Госрегистрация</a>
+      <a href="nsps.html" onclick="toggleMobileNav()">Национальная сертификация РБ</a>
+      <a href="tech-docs.html" onclick="toggleMobileNav()">Техническая документация</a>
+      <a href="guide.html" onclick="toggleMobileNav()">Гид по документам</a>
+      <a href="prices.html" onclick="toggleMobileNav()">Цены</a>
+      <a href="contacts.html" onclick="toggleMobileNav()">Контакты</a>
+      <a href="index.html#final-form" class="btn" style="margin-top:20px;width:100%;" onclick="toggleMobileNav()">Подобрать документ</a>
+    </div>
+  </div>
+
+  <section style="padding-top:48px;padding-bottom:24px;">
+    <div class="container">
+      <div class="service-content" style="max-width:820px;margin:0 auto;">
+        
+        <!-- ========== CERTIFICATION ========== -->
+        <div id="content-certification" style="display:none;">
+          <h1 class="section-title" style="text-align:left;margin-bottom:12px;">Сертификация продукции (ТР ТС и НСПС)</h1>
+          <p style="color:var(--text-muted);font-size:17px;margin-bottom:24px;">Официальное подтверждение безопасности товара аккредитованным органом. Бланк строгой отчетности, испытания и анализ производства.</p>
+          <div class="meta-bar">
+            <span><strong>от 350 BYN</strong></span>
+            <span><strong>от 5 рабочих дней</strong></span>
+            <span>Срок действия до 5 лет</span>
+          </div>
+
+          <div class="content-block">
+            <h2>Что такое сертификация и когда без нее не обойтись</h2>
+            <p>Сертификация соответствия — это официальная процедура, при которой аккредитованный орган подтверждает, что ваш товар безопасен и отвечает требованиям технических регламентов ЕАЭС или национальным стандартам Беларуси (НСПС). В отличие от декларирования, здесь проверку проводит независимая третья сторона, а итоговый документ печатается на защищенном бланке строгой отчетности.</p>
+            <p>Начинать выпуск или ввоз товара нужно не с покупки документа, а с правильной идентификации продукции. Если ошибиться с кодом ТН ВЭД или выбрать не ту схему, таможня задержит груз, а маркетплейсы (Wildberries, Ozon) заблокируют карточки товара. Эксперты «ПроСерт» бесплатно определяют точный перечень регламентов до старта работ.</p>
+          </div>
+
+          <div class="content-block">
+            <h2>Чем сертификат отличается от декларации</h2>
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Критерий</th>
+                  <th>Сертификат соответствия</th>
+                  <th>Декларация о соответствии</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Кто несет ответственность</strong></td>
+                  <td>Аккредитованный орган, выдавший документ</td>
+                  <td>Исключительно заявитель (производитель или импортер)</td>
+                </tr>
+                <tr>
+                  <td><strong>Бланк документа</strong></td>
+                  <td>Государственный бланк с водяными знаками и степенями защиты</td>
+                  <td>Обычный лист А4, заверенный печатью заявителя</td>
+                </tr>
+                <tr>
+                  <td><strong>Сложность проверки</strong></td>
+                  <td>Испытания в аккредитованной лаборатории + анализ производства (для серии)</td>
+                  <td>Чаще достаточно протоколов испытаний</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="content-block">
+            <h2>На какую продукцию чаще всего требуется сертификат</h2>
+            <div class="product-grid">
+              <div class="product-item">
+                <strong>Электротехника и кабели</strong>
+                ТР ТС 004, 020. Бытовые приборы, зарядные устройства, светильники, блоки питания и провода.
+              </div>
+              <div class="product-item">
+                <strong>Детские товары и игрушки</strong>
+                ТР ТС 007, 008. Игрушки, белье, одежда первого слоя и обувь для детей.
+              </div>
+              <div class="product-item">
+                <strong>Одежда и текстиль</strong>
+                ТР ТС 017. Изделия, контактирующие с кожей (нижнее белье, купальники, постельное белье, носки).
+              </div>
+              <div class="product-item">
+                <strong>СИЗ</strong>
+                ТР ТС 019. Спецодежда, защитные каски, перчатки и респираторы повышенного класса защиты.
+              </div>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <h2>Схемы сертификации: серия, партия или единичное изделие</h2>
+            <ul>
+              <li><strong>На серийный выпуск (схемы 1с, 2с).</strong> Выгодно при регулярном производстве или импорте. Документ действует до 5 лет, включает анализ производства и ежегодный инспекционный контроль.</li>
+              <li><strong>На партию товара (схема 3с).</strong> На конкретный объем по инвойсу или контракту. Срок действия не ограничивается, но продавать можно только указанную партию.</li>
+              <li><strong>На единичное изделие (схема 4с).</strong> Для сложного уникального оборудования или станков, ввозимых в одном экземпляре.</li>
+            </ul>
+          </div>
+
+          <div class="content-block">
+            <h2>Какие документы понадобятся от вас</h2>
+            <ul>
+              <li>Реквизиты заявителя (свидетельство о регистрации юрлица или ИП в РБ или РФ).</li>
+              <li>Описание продукции (название, артикулы, состав, область применения, технические характеристики).</li>
+              <li>Нормативный документ для производителей РБ/РФ (ТУ, ГОСТ или СТБ) либо контракт и инвойс для импортеров (плюс договор уполномоченного лица при оформлении на серию).</li>
+              <li>Макет этикетки (проверим правильность обязательных данных и знака ЕАС).</li>
+            </ul>
+          </div>
+
+          <div class="content-block">
+            <h2>5 частых ошибок, из-за которых бизнес теряет деньги</h2>
+            <div class="error-cards">
+              <div class="error-card">
+                <strong>1. Подбор документа только по коду ТН ВЭД</strong>
+                <p>Код важен для таможни, но регламент выбирается по назначению и возрасту потребителя (например, взрослые и детские носки идут по разным регламентам).</p>
+              </div>
+              <div class="error-card">
+                <strong>2. Игнорирование смежных регламентов</strong>
+                <p>На один прибор часто нужно сразу два или три документа (например, на светильник — по безопасности, ЭМС и содержанию вредных веществ).</p>
+              </div>
+              <div class="error-card">
+                <strong>3. Заказ испытаний до консультации с экспертом</strong>
+                <p>Протокол из неаккредитованной лаборатории или без нужных показателей не примут при регистрации сертификата.</p>
+              </div>
+              <div class="error-card">
+                <strong>4. Ошибки в маркировке ЕАС</strong>
+                <p>Знак ЕАС нельзя наносить на упаковку до появления сертификата в официальном реестре — за это предусмотрены крупные штрафы.</p>
+              </div>
+              <div class="error-card">
+                <strong>5. Путаница с сертификатом собственного производства</strong>
+                <p>Сертификат продукции собственного производства (БелТПП) нужен для налоговых льгот и тендеров, но не заменяет сертификат соответствия ТР ТС.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cta-inline">
+            <h3>Не хотите разбираться в регламентах?</h3>
+            <p>Пройдите тест за 1 минуту и узнайте, какой документ нужен вашему товару</p>
+            <a href="guide.html" class="btn">Пройти гид по документам</a>
+          </div>
+        </div>
+
+        <!-- ========== DECLARATION ========== -->
+        <div id="content-declaration" style="display:none;">
+          <h1 class="section-title" style="text-align:left;margin-bottom:12px;">Декларирование ТР ТС / ЕАЭС</h1>
+          <p style="color:var(--text-muted);font-size:17px;margin-bottom:24px;">Быстрое и экономичное подтверждение соответствия. Полное сопровождение испытаний и регистрации в реестре.</p>
+          <div class="meta-bar">
+            <span><strong>от 250 BYN</strong></span>
+            <span><strong>от 1 рабочего дня</strong></span>
+            <span>Срок действия до 5 лет</span>
+          </div>
+
+          <div class="content-block">
+            <h2>Что такое декларирование соответствия</h2>
+            <p>Декларация о соответствии ТР ТС (ЕАЭС) — это обязательный документ, который подтверждает, что ваша продукция безопасна для покупателей и может легально продаваться на территории Беларуси, России, Казахстана, Армении и Кыргызстана.</p>
+            <p>Процедура проходит быстрее и обходится дешевле сертификации, но вся юридическая ответственность за достоверность данных ложится на компанию-заявителя. Специалисты «ПроСерт» берут на себя организацию лабораторных испытаний, формирование доказательной базы и правильное заполнение черновика, чтобы вашу декларацию не отменили при первой же проверке Госстандарта или Росаккредитации.</p>
+          </div>
+
+          <div class="content-block">
+            <h2>На какие товары оформляется декларация</h2>
+            <div class="product-grid">
+              <div class="product-item">
+                <strong>Продукты питания и напитки</strong>
+                ТР ТС 021, 022, 029 и профильные регламенты на мясо, молоко, соки, масло.
+              </div>
+              <div class="product-item">
+                <strong>Одежда и обувь 2–3 слоя</strong>
+                Платья, брюки, куртки, сумки, ремни по ТР ТС 017.
+              </div>
+              <div class="product-item">
+                <strong>Косметика и парфюмерия</strong>
+                Кремы, шампуни, декоративная косметика (не требующая СГР) по ТР ТС 009.
+              </div>
+              <div class="product-item">
+                <strong>Мебель</strong>
+                Столы, стулья, шкафы, матрасы по ТР ТС 025.
+              </div>
+              <div class="product-item">
+                <strong>Упаковка</strong>
+                Коробки, пакеты, банки, крышки по ТР ТС 005.
+              </div>
+              <div class="product-item">
+                <strong>Промышленное оборудование</strong>
+                Станки и оборудование по ТР ТС 010.
+              </div>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <h2>Как проходит оформление в ООО «ПроСерт»</h2>
+            <ol class="steps-list">
+              <li>
+                <strong>Идентификация и расчет</strong>
+                Вы присылаете описание товара — за 30 минут подбираем коды ТН ВЭД, схему декларирования (1д, 3д, 4д и др.) и называем финальную цену.
+              </li>
+              <li>
+                <strong>Испытания образцов</strong>
+                Направляем образцы в аккредитованную лабораторию ЕАЭС и получаем официальный протокол испытаний.
+              </li>
+              <li>
+                <strong>Сборка досье и регистрация</strong>
+                Формируем полный пакет документов, загружаем сведения в единый реестр (с использованием вашей ЭЦП или через партнеров) и присваиваем регистрационный номер.
+              </li>
+              <li>
+                <strong>Проверка в реестре</strong>
+                Через 15 минут после регистрации декларация отображается в открытом государственном реестре — можно отгружать товар на склады или маркетплейсы.
+              </li>
+            </ol>
+          </div>
+
+          <div class="cta-inline">
+            <h3>Не хотите разбираться в регламентах?</h3>
+            <p>Пройдите тест за 1 минуту и узнайте, какой документ нужен вашему товару</p>
+            <a href="guide.html" class="btn">Пройти гид по документам</a>
+          </div>
+        </div>
+
+        <!-- ========== SGR ========== -->
+        <div id="content-sgr" style="display:none;">
+          <h1 class="section-title" style="text-align:left;margin-bottom:12px;">Оформление СГР под ключ в Беларуси и ЕАЭС</h1>
+          <p style="color:var(--text-muted);font-size:17px;margin-bottom:24px;">Подтверждаем санитарно-гигиеническую безопасность продукции с 2017 года. Работаем удаленно с производителями и импортерами из РБ и РФ: от лабораторных испытаний до внесения бессрочного документа в Единый реестр ЕАЭС.</p>
+          <div class="meta-bar">
+            <span><strong>от 500 BYN</strong></span>
+            <span><strong>от 3 недель</strong></span>
+            <span>Бессрочно или 5 лет</span>
+          </div>
+
+          <div class="content-block">
+            <h2>Что такое СГР и зачем оно нужно бизнесу</h2>
+            <p>Свидетельство о государственной регистрации (СГР) — это официальный документ государственного образца, который подтверждает, что продукция прошла санитарно-эпидемиологическую экспертизу и полностью безопасна для здоровья человека и окружающей среды.</p>
+            <p>Без оформленного СГР невозможно законно ввезти товар на территорию Таможенного союза, пройти таможенную очистку, поставить продукцию в торговые сети или загрузить карточки на маркетплейсы (Wildberries, Ozon). Оформлять документ нужно на продукцию, которая впервые производится на территории ЕАЭС или впервые импортируется из третьих стран.</p>
+          </div>
+
+          <div class="content-block">
+            <h2>На какую продукцию требуется обязательное СГР</h2>
+            <p>Перечень регулируется Решением КТС № 299 и профильными техническими регламентами ЕАЭС. Чаще всего к нам обращаются за регистрацией:</p>
+            <div class="product-grid">
+              <div class="product-item">
+                <strong>Специализированная пищевая продукция</strong>
+                БАД, спортивное и диетическое питание, детское питание, продукция для беременных и кормящих (ТР ТС 021, 027).
+              </div>
+              <div class="product-item">
+                <strong>Косметика и средства гигиены</strong>
+                Детская косметика, средства для интимной гигиены, пилинги, краски для волос, средства с наноматериалами (ТР ТС 009).
+              </div>
+              <div class="product-item">
+                <strong>Бытовая химия и дезсредства</strong>
+                Стиральные порошки, чистящие средства, репелленты, антисептики для рук и поверхностей.
+              </div>
+              <div class="product-item">
+                <strong>Товары для детей до 3 лет</strong>
+                Соски, пустышки, подгузники, пеленки, детская посуда и зубные щетки (ТР ТС 007).
+              </div>
+              <div class="product-item">
+                <strong>Промышленная химия и материалы</strong>
+                Лаки, краски, грунтовки, герметики, клеи, полимерные материалы, контактирующие с питьевой водой или пищей.
+              </div>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <h2>СГР или Декларация ТР ТС: в чем разница</h2>
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Критерий</th>
+                  <th>Свидетельство о госрегистрации (СГР)</th>
+                  <th>Декларация о соответствии (ДС)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Что проверяют</strong></td>
+                  <td>Санитарно-гигиеническую и токсикологическую безопасность</td>
+                  <td>Соответствие общим требованиям техрегламентов</td>
+                </tr>
+                <tr>
+                  <td><strong>Кто выдает</strong></td>
+                  <td>Уполномоченные органы Минздрава РБ (центры гигиены) или Роспотребнадзор</td>
+                  <td>Регистрируется заявителем на основании протоколов испытаний</td>
+                </tr>
+                <tr>
+                  <td><strong>Бланк документа</strong></td>
+                  <td>Защищенный государственный бланк строгой отчетности</td>
+                  <td>Обычный лист формата А4, заверенный печатью заявителя</td>
+                </tr>
+                <tr>
+                  <td><strong>Срок оформления</strong></td>
+                  <td>От 3 до 8 недель</td>
+                  <td>От 1 до 10 рабочих дней</td>
+                </tr>
+                <tr>
+                  <td><strong>Срок действия</strong></td>
+                  <td>Бессрочно (или 5 лет по ряду ТР ТС)</td>
+                  <td>От 1 года до 5 лет</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="content-block">
+            <h2>Почему импортеры из РФ и РБ оформляют СГР через Минск с «ПроСерт»</h2>
+            <p>Свидетельство, выданное уполномоченным органом Республики Беларусь, имеет равную юридическую силу во всех странах ЕАЭС (включая Россию, Казахстан, Армению и Кыргызстан).</p>
+            <ul>
+              <li><strong>Оптимизация бюджета.</strong> Стоимость лабораторных испытаний и госпошлин в Беларуси часто ниже, чем в коммерческих центрах РФ — экономия до 20–30%.</li>
+              <li><strong>Предсказуемые сроки.</strong> Отработанное взаимодействие с аккредитованными лабораториями и центрами гигиены Минздрава РБ позволяет проходить экспертизу без бюрократических задержек.</li>
+              <li><strong>Два формата работы.</strong> «Под ключ» (отбор образцов, испытания, экспертное заключение) или оформление на основании уже имеющихся у вас протоколов.</li>
+            </ul>
+          </div>
+
+          <div class="content-block">
+            <h2>Этапы получения СГР в ООО «ПроСерт»</h2>
+            <ol class="steps-list">
+              <li>
+                <strong>Бесплатный аудит состава и кода ТН ВЭД</strong>
+                Вы присылаете состав (рецептуру) в процентах, описание и область применения. За 30 минут проверяем, попадает ли товар под СГР, и фиксируем цену в договоре.
+              </li>
+              <li>
+                <strong>Подготовка регистрационного досье</strong>
+                Помогаем привести в порядок техническую документацию (ТУ/рецептуры, MSDS, сертификаты качества) и макеты этикеток.
+              </li>
+              <li>
+                <strong>Лабораторные испытания и экспертиза</strong>
+                Направляем образцы в аккредитованную лабораторию ЕАЭС, получаем протоколы и экспертное заключение о соответствии санитарным нормам.
+              </li>
+              <li>
+                <strong>Регистрация в реестре и выдача оригинала</strong>
+                Подаем досье в уполномоченный орган Минздрава, контролируем внесение в Единый реестр ЕАЭС и отправляем оригинал бланка курьером.
+              </li>
+            </ol>
+          </div>
+
+          <div class="content-block">
+            <h2>Какие документы понадобятся от заявителя</h2>
+            <h3>Для производителей из РБ и РФ</h3>
+            <ul>
+              <li>Регистрационные данные компании (УНП/ИНН)</li>
+              <li>Нормативный документ на выпуск (ГОСТ, СТБ или ТУ)</li>
+              <li>Рецептура с точным процентным содержанием компонентов</li>
+              <li>Макет этикетки и акт отбора образцов</li>
+            </ul>
+            <h3>Для импортеров (зарубежная продукция)</h3>
+            <ul>
+              <li>Регистрационные данные импортера</li>
+              <li>Контракт на поставку</li>
+              <li>Декларация качества/безопасности от производителя</li>
+              <li>Состав продукта, паспорт безопасности (MSDS — для химии)</li>
+              <li>Инструкция по применению и перевод этикетки на русский язык</li>
+            </ul>
+          </div>
+
+          <div class="content-block">
+            <h2>Частые вопросы об оформлении СГР</h2>
+            <div class="faq-item">
+              <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Кто может быть заявителем при оформлении СГР? <span>+</span></button>
+              <div class="faq-a">Для продукции, произведенной внутри ЕАЭС, заявителем выступает только сам изготовитель. Для импортных товаров заявителем может быть как иностранный производитель, так и официальный импортер (поставщик), зарегистрированный в Беларуси, России или другой стране Союза.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Сколько действует Свидетельство о государственной регистрации? <span>+</span></button>
+              <div class="faq-a">Если СГР оформляется по Единым санитарным требованиям (Решение КТС № 299), документ выдается бессрочно и действует до изменения состава продукции или юридического адреса производства. Если по требованиям конкретных ТР ТС (например, ТР ТС 007 или 009) — срок действия составляет 5 лет.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Можно ли не делать СГР, если такой же товар уже есть в реестре? <span>+</span></button>
+              <div class="faq-a">Да, если в Едином реестре уже зарегистрирован абсолютно идентичный товар того же производителя и с тем же наименованием. Достаточно получить официальную выписку или заверенную копию у держателя оригинала. Если изменилось хотя бы одно слово в названии или артикул — потребуется новая регистрация.</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Как проверить подлинность готового СГР? <span>+</span></button>
+              <div class="faq-a">Все оформленные нами свидетельства вносятся в официальный Единый реестр свидетельств о государственной регистрации ЕАЭС. Проверить статус можно онлайн по регистрационному номеру или названию компании-заявителя.</div>
+            </div>
+          </div>
+
+          <div class="cta-inline">
+            <h3>Рассчитать стоимость СГР для моего товара</h3>
+            <p>Бесплатный аудит состава и точный расчет за 30 минут</p>
+            <a href="index.html#final-form" class="btn">Оставить заявку</a>
+          </div>
+        </div>
+
+        <!-- Default fallback -->
+        <div id="content-default">
+          <h1 class="section-title" style="text-align:left;">Оформление разрешительной документации</h1>
+          <p style="color:var(--text-muted);">Выберите услугу в меню или перейдите по ссылкам с главной страницы.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="final-form" id="final-form">
+    <div class="container">
+      <h2 class="section-title">Оставить заявку на услугу</h2>
+      <p class="section-subtitle">Эксперт свяжется с вами в течение 15 минут</p>
+      <div class="form-box">
+        <form onsubmit="event.preventDefault(); alert('Заявка отправлена! Мы свяжемся с вами в течение 15 минут.');">
+          <div class="form-group">
+            <label>Ваше имя</label>
+            <input type="text" class="form-control" placeholder="Иван Иванов" required>
+          </div>
+          <div class="form-group">
+            <label>Телефон (РБ или РФ)</label>
+            <input type="tel" class="form-control" placeholder="+375 (__) ___-__-__" required>
+          </div>
+          <div class="form-group">
+            <label>Предпочтительный способ связи</label>
+            <div class="messenger-group">
+              <label class="messenger-option"><input type="radio" name="msg" value="tg" checked> Telegram</label>
+              <label class="messenger-option"><input type="radio" name="msg" value="wa"> WhatsApp</label>
+              <label class="messenger-option"><input type="radio" name="msg" value="vb"> Viber</label>
+              <label class="messenger-option"><input type="radio" name="msg" value="call"> Звонок</label>
+            </div>
+          </div>
+          <button type="submit" class="btn" style="width:100%;">Отправить заявку</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>ПроСерт</h4>
+          <p>Центр сертификации и госрегистрации. Работаем с 2017 года на рынках РБ и РФ. Официально, удаленно, под ключ.</p>
+        </div>
+        <div>
+          <h4>Услуги</h4>
+          <a href="service.html?type=declaration">Декларирование</a>
+          <a href="service.html?type=certification">Сертификация</a>
+          <a href="service.html?type=sgr">СГР</a>
+          <a href="nsps.html">Национальная сертификация РБ</a>
+          <a href="tech-docs.html">Техническая документация</a>
+        </div>
+        <div>
+          <h4>Информация</h4>
+          <a href="guide.html">Гид по документам</a>
+          <a href="prices.html">Цены</a>
+          <a href="contacts.html">Контакты</a>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <a href="tel:+375298971821">+375 (29) 897-18-21 (РБ)</a>
+          <a href="tel:+79223300383">+7 (922) 330-03-83 (РФ)</a>
+          <div class="messenger-btns" style="margin-top:12px;">
+            <a href="https://wa.me/375298971821" class="wa" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="viber://chat?number=%2B375298971821" class="vb">Viber</a>
+            <a href="https://t.me/" class="tg" target="_blank" rel="noopener">Telegram</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2017–2026 ООО «ПроСерт». Все права защищены.
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get('type') || 'certification';
+    
+    document.getElementById('content-default').style.display = 'none';
+    document.getElementById('content-certification').style.display = 'none';
+    document.getElementById('content-declaration').style.display = 'none';
+    document.getElementById('content-sgr').style.display = 'none';
+    
+    if (type === 'declaration') {
+      document.getElementById('content-declaration').style.display = 'block';
+      document.title = 'Декларирование ТР ТС / ЕАЭС · ПроСерт';
+    } else if (type === 'sgr') {
+      document.getElementById('content-sgr').style.display = 'block';
+      document.title = 'СГР / Госрегистрация · ПроСерт';
+    } else {
+      document.getElementById('content-certification').style.display = 'block';
+      document.title = 'Сертификация продукции (ТР ТС и НСПС) · ПроСерт';
+    }
+  </script>
+</body>
+</html>

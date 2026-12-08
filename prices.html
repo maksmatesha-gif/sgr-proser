@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Цены · ПроСерт</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <div>Центр сертификации и госрегистрации · с 2017 года</div>
+        <div class="header-contacts">
+          <a href="tel:+375298971821">+375 (29) 897-18-21 (РБ)</a>
+          <a href="tel:+79223300383">+7 (922) 330-03-83 (РФ)</a>
+          <div class="social-icons">
+            <a href="https://t.me/" title="Telegram" target="_blank" rel="noopener">Telegram</a>
+            <a href="https://wa.me/375298971821" title="WhatsApp" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="viber://chat?number=%2B375298971821" title="Viber">Viber</a>
+          </div>
+        </div>
+      </div>
+      <div class="header-main">
+        <a href="index.html" class="logo">ПроСерт <span>Центр сертификации и госрегистрации · с 2017 года</span></a>
+        <nav class="nav">
+          <div class="nav-dropdown">
+            <a href="#">Услуги ▾</a>
+            <div class="nav-dropdown-content">
+              <a href="service.html?type=declaration">Декларирование ТР ТС</a>
+              <a href="service.html?type=certification">Сертификация ТР ТС и НСПС</a>
+              <a href="service.html?type=sgr">СГР / Госрегистрация</a>
+              <a href="nsps.html">Национальная сертификация РБ</a>
+              <a href="tech-docs.html">Техническая документация</a>
+            </div>
+          </div>
+          <a href="guide.html">Гид по документам</a>
+          <a href="prices.html">Цены</a>
+          <a href="contacts.html">Контакты</a>
+        </nav>
+        <a href="index.html#final-form" class="btn btn-sm">Подобрать документ</a>
+        <button class="burger" aria-label="Меню" onclick="toggleMobileNav()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-panel">
+      <button class="mobile-nav-close" onclick="toggleMobileNav()">×</button>
+      <a href="service.html?type=declaration" onclick="toggleMobileNav()">Декларирование ТР ТС</a>
+      <a href="service.html?type=certification" onclick="toggleMobileNav()">Сертификация</a>
+      <a href="service.html?type=sgr" onclick="toggleMobileNav()">СГР / Госрегистрация</a>
+      <a href="nsps.html" onclick="toggleMobileNav()">Национальная сертификация РБ</a>
+      <a href="tech-docs.html" onclick="toggleMobileNav()">Техническая документация</a>
+      <a href="guide.html" onclick="toggleMobileNav()">Гид по документам</a>
+      <a href="prices.html" onclick="toggleMobileNav()">Цены</a>
+      <a href="contacts.html" onclick="toggleMobileNav()">Контакты</a>
+      <a href="index.html#final-form" class="btn" style="margin-top:20px;width:100%;" onclick="toggleMobileNav()">Подобрать документ</a>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Прозрачный прайс-лист на услуги</h2>
+      <p class="section-subtitle">Цены указаны ориентировочно. Точная стоимость фиксируется в договоре после бесплатного аудита.</p>
+      
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>Документ</th>
+            <th>Что входит в стоимость</th>
+            <th>Срок действия</th>
+            <th>Цена (РБ)</th>
+            <th>Цена (РФ)</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Декларация ТР ТС</strong></td>
+            <td>Аудит, подготовка макета, регистрация в реестре ФСА</td>
+            <td>зависит от схемы</td>
+            <td>от 250 BYN</td>
+            <td>от 6 000 ₽</td>
+            <td><a href="contacts.html" class="btn btn-sm">Заказать</a></td>
+          </tr>
+          <tr>
+            <td><strong>Сертификат соответствия</strong></td>
+            <td>Аудит, отбор образцов, испытания, регистрация бланка</td>
+            <td>зависит от схемы</td>
+            <td>от 350 BYN</td>
+            <td>от 8 500 ₽</td>
+            <td><a href="contacts.html" class="btn btn-sm">Заказать</a></td>
+          </tr>
+          <tr>
+            <td><strong>СГР (Госрегистрация)</strong></td>
+            <td>Экспертиза, подготовка досье, внесение в реестр ЕАЭС</td>
+            <td>зависит от основания регистрации</td>
+            <td>от 500 BYN</td>
+            <td>от 12 000 ₽</td>
+            <td><a href="contacts.html" class="btn btn-sm">Заказать</a></td>
+          </tr>
+        <tr><td><strong>Национальная сертификация РБ</strong></td><td>Сертификаты и декларации в Национальной системе Беларуси.</td><td>зависит от документа</td><td>от 250 BYN</td><td>по запросу</td><td><a href="contacts.html" class="btn btn-sm">Заказать</a></td></tr>
+<tr><td><strong>Техническая документация</strong></td><td>ТУ, паспорта, инструкции, обоснование безопасности и рецептуры.</td><td>зависит от документа</td><td>от 350 BYN</td><td>по запросу</td><td><a href="contacts.html" class="btn btn-sm">Заказать</a></td></tr>
+</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="final-form" id="final-form">
+    <div class="container">
+      <h2 class="section-title">Нужен точный расчет?</h2>
+      <p class="section-subtitle">Оставьте заявку — эксперт ответит в течение 15 минут</p>
+      <div class="form-box">
+        <form onsubmit="event.preventDefault(); alert('Заявка отправлена! Мы свяжемся с вами в течение 15 минут.');">
+          <div class="form-group">
+            <label>Ваше имя</label>
+            <input type="text" class="form-control" placeholder="Иван Иванов" required>
+          </div>
+          <div class="form-group">
+            <label>Телефон (РБ или РФ)</label>
+            <input type="tel" class="form-control" placeholder="+375 (__) ___-__-__" required>
+          </div>
+          <div class="form-group">
+            <label>Предпочтительный способ связи</label>
+            <div class="messenger-group">
+              <label class="messenger-option"><input type="radio" name="msg" value="tg" checked> Telegram</label>
+              <label class="messenger-option"><input type="radio" name="msg" value="wa"> WhatsApp</label>
+              <label class="messenger-option"><input type="radio" name="msg" value="vb"> Viber</label>
+              <label class="messenger-option"><input type="radio" name="msg" value="call"> Звонок</label>
+            </div>
+          </div>
+          <button type="submit" class="btn" style="width:100%;">Узнать цену и сроки</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>ПроСерт</h4>
+          <p>Центр сертификации и госрегистрации. Работаем с 2017 года на рынках РБ и РФ. Официально, удаленно, под ключ.</p>
+        </div>
+        <div>
+          <h4>Услуги</h4>
+          <a href="service.html?type=declaration">Декларирование</a>
+          <a href="service.html?type=certification">Сертификация</a>
+          <a href="service.html?type=sgr">СГР</a>
+          <a href="nsps.html">Национальная сертификация РБ</a>
+          <a href="tech-docs.html">Техническая документация</a>
+        </div>
+        <div>
+          <h4>Информация</h4>
+          <a href="guide.html">Гид по документам</a>
+          <a href="prices.html">Цены</a>
+          <a href="contacts.html">Контакты</a>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <a href="tel:+375298971821">+375 (29) 897-18-21 (РБ)</a>
+          <a href="tel:+79223300383">+7 (922) 330-03-83 (РФ)</a>
+          <div class="messenger-btns" style="margin-top:12px;">
+            <a href="https://wa.me/375298971821" class="wa" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="viber://chat?number=%2B375298971821" class="vb">Viber</a>
+            <a href="https://t.me/" class="tg" target="_blank" rel="noopener">Telegram</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2017–2026 ООО «ПроСерт». Все права защищены.
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

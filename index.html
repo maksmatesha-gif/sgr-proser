@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ПроСерт · Центр сертификации и госрегистрации с 2017 года</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <div>Центр сертификации и госрегистрации · с 2017 года</div>
+        <div class="header-contacts">
+          <a href="tel:+375298971821">+375 (29) 897-18-21 (РБ)</a>
+          <a href="tel:+79223300383">+7 (922) 330-03-83 (РФ)</a>
+          <div class="social-icons">
+            <a href="https://t.me/" title="Telegram" target="_blank" rel="noopener">Telegram</a>
+            <a href="https://wa.me/375298971821" title="WhatsApp" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="viber://chat?number=%2B375298971821" title="Viber">Viber</a>
+          </div>
+        </div>
+      </div>
+      <div class="header-main">
+        <a href="index.html" class="logo">ПроСерт <span>Центр сертификации и госрегистрации · с 2017 года</span></a>
+        <nav class="nav">
+          <div class="nav-dropdown">
+            <a href="#">Услуги ▾</a>
+            <div class="nav-dropdown-content">
+              <a href="service.html?type=declaration">Декларирование ТР ТС</a>
+              <a href="service.html?type=certification">Сертификация ТР ТС и НСПС</a>
+              <a href="service.html?type=sgr">СГР / Госрегистрация</a>
+              <a href="nsps.html">Национальная сертификация РБ</a>
+              <a href="tech-docs.html">Техническая документация</a>
+            </div>
+          </div>
+          <a href="guide.html">Гид по документам</a>
+          <a href="prices.html">Цены</a>
+          <a href="contacts.html">Контакты</a>
+        </nav>
+        <a href="#final-form" class="btn btn-sm">Подобрать документ</a>
+        <button class="burger" aria-label="Меню" onclick="toggleMobileNav()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-panel">
+      <button class="mobile-nav-close" onclick="toggleMobileNav()">×</button>
+      <a href="service.html?type=declaration" onclick="toggleMobileNav()">Декларирование ТР ТС</a>
+      <a href="service.html?type=certification" onclick="toggleMobileNav()">Сертификация</a>
+      <a href="service.html?type=sgr" onclick="toggleMobileNav()">СГР / Госрегистрация</a>
+      <a href="nsps.html" onclick="toggleMobileNav()">Национальная сертификация РБ</a>
+      <a href="tech-docs.html" onclick="toggleMobileNav()">Техническая документация</a>
+      <a href="guide.html" onclick="toggleMobileNav()">Гид по документам</a>
+      <a href="prices.html" onclick="toggleMobileNav()">Цены</a>
+      <a href="contacts.html" onclick="toggleMobileNav()">Контакты</a>
+      <a href="#final-form" class="btn" style="margin-top:20px;width:100%;" onclick="toggleMobileNav()">Подобрать документ</a>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p style="font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;font-weight:500;">Разрешительная документация · с 2017</p>
+        <h1>Документы для <span class="gold">легального</span> выхода на рынок ЕАЭС</h1>
+        <p class="hero-subtitle">Сертификация, декларирование и государственная регистрация продукции в Беларуси и ЕАЭС. Под ключ, официально, удалённо.</p>
+        <ul class="hero-points">
+          <li>Подбор необходимых документов</li>
+          <li>Сопровождение от заявки до результата</li>
+          <li>Работа с производителями и импортёрами</li>
+        </ul>
+        <a href="#final-form" class="btn">Рассчитать стоимость →</a>
+        <a href="guide.html" class="btn btn-outline">Подобрать документ</a>
+      </div>
+      <div class="widget">
+        <h3>Гид по документам за 1 минуту</h3>
+        <p>Какая у вас продукция?</p>
+        <div class="widget-options">
+          <button class="widget-btn" data-type="food">Пищевая продукция</button>
+          <button class="widget-btn" data-type="cosmetics">Косметика и бытовая химия</button>
+          <button class="widget-btn" data-type="kids">Детские товары и игрушки</button>
+          <button class="widget-btn" data-type="clothes">Одежда и текстиль</button>
+          <button class="widget-btn" data-type="equipment">Оборудование и электроника</button>
+          <button class="widget-btn" data-type="construction">Стройматериалы</button>
+        </div>
+        <div id="widgetResult" class="widget-result">
+          <p><strong>Вероятный документ:</strong> <span id="resDoc">-</span></p>
+          <p><strong>Ориентировочный срок:</strong> <span id="resTerm">-</span></p>
+          <p><strong>Стоимость:</strong> <span id="resCost">-</span></p>
+          <a href="#final-form" class="btn btn-sm" style="margin-top:12px;width:100%;">Получить точный расчет</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Закрываем все задачи по разрешительной документации</h2>
+      <p class="section-subtitle">Три основных направления — от декларации до госрегистрации</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Декларирование ТР ТС / ЕАЭС</h3>
+          <p>Оформление деклараций соответствия на серийный выпуск или партию товара для торговли в РБ, РФ и маркетплейсах (Wildberries, Ozon). Организуем испытания в аккредитованных лабораториях и регистрируем в реестре.</p>
+          <div class="service-meta">от 250 BYN · от 1 рабочего дня</div>
+          <a href="service.html?type=declaration" class="btn btn-outline btn-sm">Подробнее об услуге →</a>
+        </div>
+        <div class="service-card">
+          <h3>Сертификация ТР ТС и НСПС</h3>
+          <p>Обязательная и добровольная сертификация продукции, требующей строгой проверки безопасности. Сопровождаем отбор образцов, анализ состояния производства и выдачу бланка строгой отчетности.</p>
+          <div class="service-meta">от 350 BYN · от 5 рабочих дней</div>
+          <a href="service.html?type=certification" class="btn btn-outline btn-sm">Подробнее об услуге →</a>
+        </div>
+        <div class="service-card">
+          <h3>СГР / Госрегистрация продукции</h3>
+          <p>Наше профильное направление с 2017 года. Оформляем Свидетельства о государственной регистрации под ключ (с проведением экспертиз) или на основании готовых протоколов заявителя для косметики, БАДов, химии и детских товаров.</p>
+          <div class="service-meta">от 500 BYN · от 3 недель</div>
+          <a href="service.html?type=sgr" class="btn btn-outline btn-sm">Подробнее об услуге →</a>
+        </div>
+      <div class="service-card"><h3>Национальная сертификация РБ</h3><p>Сертификаты и декларации в Национальной системе Беларуси.</p><div class="service-meta">от 250 BYN · от 1 рабочего дня</div><a href="nsps.html" class="btn btn-outline btn-sm">Подробнее об услуге</a></div>
+<div class="service-card"><h3>Техническая документация</h3><p>ТУ, паспорта, инструкции, обоснование безопасности и рецептуры.</p><div class="service-meta">от 350 BYN · от 3 рабочих дней</div><a href="tech-docs.html" class="btn btn-outline btn-sm">Подробнее об услуге</a></div>
+</div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="container">
+      <h2 class="section-title">Четыре шага до легального документа в реестре</h2>
+      <p class="section-subtitle">Прозрачный процесс без скрытых этапов и доплат</p>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h4>Бесплатный аудит продукции</h4>
+          <p>Вы присылаете описание товара или код ТН ВЭД — мы за 30 минут определяем регламенты и точный бюджет.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h4>Договор с фиксацией цены</h4>
+          <p>Заключаем официальный договор, в котором закреплены финальная стоимость и сроки без скрытых доплат.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h4>Испытания и сбор досье</h4>
+          <p>Берем на себя взаимодействие с аккредитованными лабораториями ЕАЭС и подготовку технической документации.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <h4>Регистрация и доставка</h4>
+          <p>Вносим документ в единый реестр (проверяется по номеру онлайн) и отправляем оригиналы курьером в любую точку РБ и РФ.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Гарантия легитимности и экономия вашего времени</h2>
+      <p class="section-subtitle">Почему компании выбирают ООО «ПроСерт»</p>
+      <div class="advantages-grid">
+        <div class="advantage-item">
+          <div class="advantage-icon">✓</div>
+          <div>
+            <h4>Работаем с 2017 года на два рынка (РБ + РФ)</h4>
+            <p>Знаем нюансы законодательства обеих стран и требования таможни.</p>
+          </div>
+        </div>
+        <div class="advantage-item">
+          <div class="advantage-icon">✓</div>
+          <div>
+            <h4>100% официальная регистрация</h4>
+            <p>Все документы оформляются строго в правовом поле и бьются в государственных реестрах ЕАЭС.</p>
+          </div>
+        </div>
+        <div class="advantage-item">
+          <div class="advantage-icon">✓</div>
+          <div>
+            <h4>Полностью удаленный формат</h4>
+            <p>Вам не нужно приезжать в Минск — обмен документами идет через ЭДО и курьерскую службу.</p>
+          </div>
+        </div>
+        <div class="advantage-item">
+          <div class="advantage-icon">✓</div>
+          <div>
+            <h4>Реальные образцы бланков</h4>
+            <p>Вы заранее видите, как будет выглядеть ваш готовый документ.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mini-price">
+    <div class="container">
+      <h2 class="section-title">Стоимость известна до подписания договора</h2>
+      <p class="section-subtitle">Ориентировочные цены. Точная сумма фиксируется после бесплатного аудита</p>
+      <div class="price-grid"><div class="price-card"><h4>Национальная сертификация РБ</h4><div class="cost">от 250 BYN</div><div class="term">от 1 рабочего дня</div></div><div class="price-card"><h4>Техническая документация</h4><div class="cost">от 350 BYN</div><div class="term">от 3 рабочих дней</div></div>
+        <div class="price-card">
+          <h4>Декларация ТР ТС</h4>
+          <div class="cost">от 250 BYN</div>
+          <div class="term">от 1 рабочего дня</div>
+        </div>
+        <div class="price-card">
+          <h4>Сертификат соответствия</h4>
+          <div class="cost">от 350 BYN</div>
+          <div class="term">от 5 рабочих дней</div>
+        </div>
+        <div class="price-card">
+          <h4>СГР</h4>
+          <div class="cost">от 500 BYN</div>
+          <div class="term">от 3 недель</div>
+        </div>
+      </div>
+      <div class="text-center">
+        <a href="prices.html" class="btn btn-white">Смотреть полный прайс-лист</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-form" id="final-form">
+    <div class="container">
+      <h2 class="section-title">Сомневаетесь, какой документ нужен вашему товару?</h2>
+      <p class="section-subtitle">Напишите название продукции — эксперт перезвонит или ответит в мессенджере в течение 15 минут.</p>
+      <div class="form-box">
+        <form onsubmit="event.preventDefault(); alert('Заявка отправлена! Мы свяжемся с вами в течение 15 минут.');">
+          <div class="form-group">
+            <label>Ваше имя</label>
+            <input type="text" class="form-control" placeholder="Иван Иванов" required>
+          </div>
+          <div class="form-group">
+            <label>Телефон (РБ или РФ)</label>
+            <input type="tel" class="form-control" placeholder="+375 (__) ___-__-__" required>
+          </div>
+          <div class="form-group">
+            <label>Предпочтительный способ связи</label>
+            <div class="messenger-group">
+              <label class="messenger-option"><input type="radio" name="msg" value="tg" checked> Telegram</label>
+              <label class="messenger-option"><input type="radio" name="msg" value="wa"> WhatsApp</label>
+              <label class="messenger-option"><input type="radio" name="msg" value="vb"> Viber</label>
+              <label class="messenger-option"><input type="radio" name="msg" value="call"> Звонок</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Название продукции (необязательно)</label>
+            <input type="text" class="form-control" placeholder="Например: Детское питание или Косметический крем">
+          </div>
+          <button type="submit" class="btn" style="width:100%;">Узнать цену и сроки</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>ПроСерт</h4>
+          <p>Центр сертификации и госрегистрации. Работаем с 2017 года на рынках РБ и РФ. Официально, удаленно, под ключ.</p>
+        </div>
+        <div>
+          <h4>Услуги</h4>
+          <a href="service.html?type=declaration">Декларирование</a>
+          <a href="service.html?type=certification">Сертификация</a>
+          <a href="service.html?type=sgr">СГР</a>
+          <a href="nsps.html">Национальная сертификация РБ</a>
+          <a href="tech-docs.html">Техническая документация</a>
+        </div>
+        <div>
+          <h4>Информация</h4>
+          <a href="guide.html">Гид по документам</a>
+          <a href="prices.html">Цены</a>
+          <a href="contacts.html">Контакты</a>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <a href="tel:+375298971821">+375 (29) 897-18-21 (РБ)</a>
+          <a href="tel:+79223300383">+7 (922) 330-03-83 (РФ)</a>
+          <div class="messenger-btns" style="margin-top:12px;">
+            <a href="https://wa.me/375298971821" class="wa" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="viber://chat?number=%2B375298971821" class="vb">Viber</a>
+            <a href="https://t.me/" class="tg" target="_blank" rel="noopener">Telegram</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2017–2026 ООО «ПроСерт». Все права защищены.
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
