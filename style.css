@@ -990,7 +990,36 @@ section {
   }
   .steps-grid { grid-template-columns: 1fr 1fr; }
   .nav { display: none; }
-  .burger { display: flex; }
+  .burger {
+    display: flex;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.04);
+  }
+  .burger span { width: 18px; }
+  /* CTA in header: hide on tablet/mobile — it lives in the menu */
+  .header-main > .btn { display: none; }
+  .header-main {
+    gap: 12px;
+    min-width: 0;
+  }
+  .logo {
+    min-width: 0;
+    flex: 1;
+    font-size: 20px;
+  }
+  .logo span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
   .header-top { flex-direction: column; gap: 8px; text-align: center; }
   .hero { padding: 60px 0 50px; }
   .hero h1 { font-size: 32px; }
@@ -1006,8 +1035,13 @@ section {
   .steps-grid { grid-template-columns: 1fr; }
   .price-table { font-size: 13px; }
   .price-table th, .price-table td { padding: 12px 10px; }
-  .header-contacts { justify-content: center; }
+  .header-contacts { justify-content: center; flex-wrap: wrap; }
   .hero .btn { width: 100%; margin-right: 0; }
+  .header-top { font-size: 12px; padding: 8px 0; }
+  .social-icons { justify-content: center; }
+  .container { padding: 0 16px; }
+  /* prevent any horizontal scroll */
+  body { overflow-x: hidden; }
 }
 
 /* Accessibility & motion */
