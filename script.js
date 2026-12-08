@@ -29,25 +29,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Quiz logic
-  const quizSteps = document.querySelectorAll('.quiz-step');
-  let currentStep = 0;
-
-  window.nextQuizStep = function() {
-    if (currentStep < quizSteps.length - 1) {
-      quizSteps[currentStep].classList.remove('active');
-      currentStep++;
-      quizSteps[currentStep].classList.add('active');
-    }
-  };
-
-  window.prevQuizStep = function() {
-    if (currentStep > 0) {
-      quizSteps[currentStep].classList.remove('active');
-      currentStep--;
-      quizSteps[currentStep].classList.add('active');
-    }
-  };
+  // Quiz logic is handled in guide.html (with full result rendering).
+  // Do not override nextQuizStep / prevQuizStep here.
 
   // Smooth scroll for anchors
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
