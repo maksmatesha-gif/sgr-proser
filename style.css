@@ -845,8 +845,8 @@ section { padding: 80px 0; }
 
 /* Footer */
 .footer {
-  background: var(--bg-dark);
-  color: rgba(232,234,242,0.65);
+  background: #0f1219;
+  color: rgba(232,234,242,0.7);
   padding: 56px 0 20px;
   font-size: 14px;
 }
@@ -855,6 +855,35 @@ section { padding: 80px 0; }
   grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
   gap: 32px;
   margin-bottom: 36px;
+  align-items: start;
+}
+.footer a.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  text-decoration: none;
+  color: #fff;
+  line-height: 1;
+}
+.footer a.footer-brand img {
+  width: 40px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+.footer a.footer-brand span {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.footer a.footer-brand:hover span {
+  color: #5eead4;
+}
+.footer a.footer-brand:hover {
+  color: #fff;
 }
 .footer h4 {
   color: #fff;
@@ -865,13 +894,13 @@ section { padding: 80px 0; }
   text-transform: uppercase;
 }
 .footer a {
-  color: rgba(232,234,242,0.6);
+  color: rgba(232,234,242,0.65);
   display: block;
   margin-bottom: 8px;
   font-size: 14px;
 }
 .footer a:hover { color: #5eead4; }
-.footer p { line-height: 1.55; max-width: 280px; }
+.footer p { line-height: 1.55; max-width: 280px; color: rgba(232,234,242,0.65); }
 .footer-bottom {
   border-top: 1px solid var(--border-dark);
   padding-top: 18px;
@@ -1759,28 +1788,4 @@ section { padding: 80px 0; }
   color: inherit;
 }
 .registry-card:hover {
-  border-color: rgba(45, 212, 191, 0.45);
-  box-shadow: var(--shadow);
-  transform: translateY(-2px);
-}
-.registry-card strong {
-  font-size: 14.5px;
-  color: var(--primary);
-  font-weight: 650;
-}
-.registry-card span {
-  font-size: 13px;
-  color: var(--text-muted);
-  line-height: 1.45;
-}
-.registry-card .registry-link {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent);
-  margin-top: 4px;
-}
-@media (max-width: 600px) {
-  .registry-grid { grid-template-columns: 1fr; }
-  .logo img { width: 34px; height: 34px; }
-  .logo .logo-name { font-size: 17px; }
-}
+  border-color
