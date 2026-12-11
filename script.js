@@ -167,3 +167,21 @@ document.addEventListener('click', function(e) {
   window.addEventListener('resize', updateButtons);
   updateButtons();
 })();
+
+
+// Document samples carousel
+(function () {
+  const track = document.getElementById('docCarousel');
+  if (!track) return;
+  const prev = document.querySelector('.doc-prev');
+  const next = document.querySelector('.doc-next');
+  const slides = track.querySelectorAll('.doc-slide');
+  if (!slides.length) return;
+
+  const go = (dir) => {
+    const w = track.clientWidth;
+    track.scrollBy({ left: dir * w, behavior: 'smooth' });
+  };
+  if (prev) prev.addEventListener('click', () => go(-1));
+  if (next) next.addEventListener('click', () => go(1));
+})();

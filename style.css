@@ -669,7 +669,7 @@ section { padding: 80px 0; }
 .steps { background: var(--bg-alt); }
 .steps-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 16px;
 }
 .step-card {
@@ -1739,7 +1739,8 @@ section { padding: 80px 0; }
   .doc-sample-grid {
     grid-template-columns: 1fr;
   }
-  .steps-grid { grid-template-columns: 1fr 1fr; }
+  .steps-grid:not(.steps-5) { grid-template-columns: 1fr 1fr; }
+  .steps-5 { grid-template-columns: 1fr 1fr !important; }
   .cases-grid { grid-template-columns: 1fr 1fr; }
   .nav { display: none; }
   .burger { display: flex; }
@@ -2058,13 +2059,19 @@ section { padding: 80px 0; }
   content: '';
   position: absolute;
   top: 28px;
-  left: 8%;
-  right: 8%;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-3) 50%, var(--accent) 100%);
-  opacity: 0.35;
+  left: 4%;
+  right: 4%;
+  height: 3px;
+  background: linear-gradient(90deg,
+    var(--accent) 0%,
+    var(--accent-2) 25%,
+    var(--accent-3) 50%,
+    var(--accent-2) 75%,
+    var(--accent) 100%);
+  opacity: 0.7;
   z-index: 0;
-  border-radius: 2px;
+  border-radius: 3px;
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.35);
 }
 .steps-with-line .step-card {
   position: relative;
@@ -2074,10 +2081,33 @@ section { padding: 80px 0; }
 .steps-with-line .step-number {
   position: relative;
   z-index: 2;
-  box-shadow: 0 0 0 6px var(--bg);
+  box-shadow: 0 0 0 6px var(--bg-elevated);
+}
+.steps-5 {
+  grid-template-columns: repeat(5, 1fr) !important;
+  gap: 14px;
+}
+.step-card-final {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, rgba(45,212,191,0.06) 0%, var(--bg-elevated) 40%);
+}
+.step-card-final .step-number {
+  background: var(--gradient);
+  color: #161a22;
 }
 
+@media (max-width: 1100px) {
+  .steps-5 {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+  .steps-with-line::before {
+    display: none;
+  }
+}
 @media (max-width: 700px) {
+  .steps-5 {
+    grid-template-columns: 1fr !important;
+  }
   .steps-with-line::before {
     display: none;
   }
@@ -2164,4 +2194,96 @@ section { padding: 80px 0; }
     padding-left: 0;
     padding-right: 0;
   }
+}
+
+
+/* ========== Document carousel ========== */
+.doc-carousel-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.doc-carousel {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  width: 100%;
+  max-width: 420px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  background: #f8f9fb;
+  scrollbar-width: none;
+}
+.doc-carousel::-webkit-scrollbar { display: none; }
+.doc-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 16px 12px;
+}
+.doc-slide img {
+  width: 100%;
+  height: auto;
+  max-height: 380px;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  background: #fff;
+}
+.doc-slide figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+}
+.doc-nav {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--primary);
+  font-size: 22px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  box-shadow: var(--shadow);
+  transition: all 0.2s ease;
+}
+.doc-nav:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.doc-prev { left: -8px; }
+.doc-next { right: -8px; }
+.doc-countries {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-align: center;
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+  max-width: 420px;
+}
+@media (max-width: 992px) {
+  .doc-carousel { max-width: 100%; }
+  .doc-prev { left: 4px; }
+  .doc-next { right: 4px; }
 }

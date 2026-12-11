@@ -173,9 +173,9 @@
 
   <section class="steps">
     <div class="container">
-      <h2 class="section-title">Четыре шага до легального документа в реестре</h2>
+      <h2 class="section-title">Пять шагов до легального документа в реестре</h2>
       <p class="section-subtitle">Прозрачный процесс без скрытых этапов и доплат</p>
-      <div class="steps-grid steps-with-line">
+      <div class="steps-grid steps-with-line steps-5">
         <div class="step-card">
           <div class="step-number">1</div>
           <h4>Бесплатный аудит продукции</h4>
@@ -195,6 +195,11 @@
           <div class="step-number">4</div>
           <h4>Регистрация и доставка</h4>
           <p>Вносим документ в единый реестр (проверяется по номеру онлайн) и отправляем оригиналы курьером в любую точку РБ и РФ.</p>
+        </div>
+        <div class="step-card step-card-final">
+          <div class="step-number">5</div>
+          <h4>Готовый разрешительный документ</h4>
+          <p>Вы получаете официальный бланк с номером в реестре ЕАЭС / РБ. Документ действует на территории Беларуси, России, Казахстана, Армении и Кыргызстана.</p>
         </div>
       </div>
     </div>
@@ -419,16 +424,44 @@
         </ul>
         <a href="#final-form" class="btn btn-outline">Узнать, какой документ нужен вам</a>
       </div>
-      <div class="doc-mock" aria-hidden="true">
-        <div class="doc-mock-inner">
-          <div class="doc-mock-badge">ЕАС</div>
-          <div class="doc-mock-line w60"></div>
-          <div class="doc-mock-line w90"></div>
-          <div class="doc-mock-line w75"></div>
-          <div class="doc-mock-line w85"></div>
-          <div class="doc-mock-stamp">Внесено в реестр</div>
-          <p class="doc-mock-note">Схематичный образец. Реальный бланк зависит от формы оценки.</p>
+      <div class="doc-carousel-wrap">
+        <button class="doc-nav doc-prev" type="button" aria-label="Предыдущий документ">‹</button>
+        <div class="doc-carousel" id="docCarousel">
+          <figure class="doc-slide">
+            <img src="img/docs/deklaraciya-eaeu.jpg" alt="Декларация о соответствии ЕАЭС" loading="lazy">
+            <figcaption>Декларация о соответствии ЕАЭС</figcaption>
+          </figure>
+          <figure class="doc-slide">
+            <img src="img/docs/sertifikat-ts.jpg" alt="Сертификат соответствия ТС" loading="lazy">
+            <figcaption>Сертификат соответствия ТС</figcaption>
+          </figure>
+          <figure class="doc-slide">
+            <img src="img/docs/sgr-eaeu.jpg" alt="Свидетельство о государственной регистрации (СГР)" loading="lazy">
+            <figcaption>СГР ЕАЭС</figcaption>
+          </figure>
+          <figure class="doc-slide">
+            <img src="img/docs/sgr-bad.jpg" alt="СГР на БАД" loading="lazy">
+            <figcaption>СГР на БАД / пищевую продукцию</figcaption>
+          </figure>
+          <figure class="doc-slide">
+            <img src="img/docs/sertifikat-eaeu.jpg" alt="Сертификат соответствия ЕАЭС" loading="lazy">
+            <figcaption>Сертификат соответствия ЕАЭС</figcaption>
+          </figure>
+          <figure class="doc-slide">
+            <img src="img/docs/sertifikat-nsps.jpg" alt="Сертификат соответствия НСПС РБ" loading="lazy">
+            <figcaption>Сертификат НСПС (РБ)</figcaption>
+          </figure>
+          <figure class="doc-slide">
+            <img src="img/docs/sgz-rb.jpg" alt="Санитарно-гигиеническое заключение РБ" loading="lazy">
+            <figcaption>Санитарно-гигиеническое заключение</figcaption>
+          </figure>
+          <figure class="doc-slide">
+            <img src="img/docs/zaklyuchenie-sg.jpg" alt="Заключение санитарно-гигиенической экспертизы" loading="lazy">
+            <figcaption>Заключение СГ-экспертизы</figcaption>
+          </figure>
         </div>
+        <button class="doc-nav doc-next" type="button" aria-label="Следующий документ">›</button>
+        <p class="doc-countries">Разрешительные документы · Беларусь · Армения · Кыргызстан · Российская Федерация · Казахстан</p>
       </div>
     </div>
   </section>
