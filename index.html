@@ -67,6 +67,13 @@
   </div>
 
   <section class="hero">
+    <div class="hero-float" aria-hidden="true">
+      <span class="dot-live"></span>
+      <div>
+        Ответ эксперта
+        <small>обычно за 15 минут</small>
+      </div>
+    </div>
     <div class="container hero-grid">
       <div>
         <p style="font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#e29a66;margin-bottom:16px;font-weight:500;">СГР и разрешительная документация · с 2017 · РБ + РФ</p>
@@ -168,7 +175,7 @@
     <div class="container">
       <h2 class="section-title">Четыре шага до легального документа в реестре</h2>
       <p class="section-subtitle">Прозрачный процесс без скрытых этапов и доплат</p>
-      <div class="steps-grid">
+      <div class="steps-grid steps-with-line">
         <div class="step-card">
           <div class="step-number">1</div>
           <h4>Бесплатный аудит продукции</h4>
@@ -277,43 +284,59 @@
     <div class="container">
       <h2 class="section-title">Сроки из практики</h2>
       <p class="section-subtitle">Реальные проекты без названий клиентов. Срок — в календарных днях от заявки до номера в реестре, включая испытания</p>
-      <div class="cases-grid">
-        <article class="case-card">
-          <div class="case-tag">Косметика</div>
-          <h3>Крем для лица, серия</h3>
-          <p class="case-doc">СГР · ТР ТС 009</p>
-          <p class="case-meta">от обращения до реестра · <strong>24 дня</strong></p>
-        </article>
-        <article class="case-card">
-          <div class="case-tag">БАД</div>
-          <h3>Витаминный комплекс</h3>
-          <p class="case-doc">СГР · ТР ТС 021 / 027</p>
-          <p class="case-meta">от обращения до реестра · <strong>28 дней</strong></p>
-        </article>
-        <article class="case-card">
-          <div class="case-tag">Детские товары</div>
-          <h3>Посуда для кормления</h3>
-          <p class="case-doc">Сертификат · ТР ТС 007</p>
-          <p class="case-meta">от обращения до реестра · <strong>12 дней</strong></p>
-        </article>
-        <article class="case-card">
-          <div class="case-tag">Бытовая химия</div>
-          <h3>Средство для стирки</h3>
-          <p class="case-doc">Декларация / СГР</p>
-          <p class="case-meta">от обращения до реестра · <strong>9 дней</strong></p>
-        </article>
-        <article class="case-card">
-          <div class="case-tag">Пищевая</div>
-          <h3>Снековая продукция, партия</h3>
-          <p class="case-doc">Декларация · ТР ТС 021</p>
-          <p class="case-meta">от обращения до реестра · <strong>6 дней</strong></p>
-        </article>
-        <article class="case-card">
-          <div class="case-tag">Текстиль</div>
-          <h3>Постельное бельё</h3>
-          <p class="case-doc">Декларация · ТР ТС 017</p>
-          <p class="case-meta">от обращения до реестра · <strong>5 дней</strong></p>
-        </article>
+      <div class="cases-carousel-wrap">
+        <button class="cases-nav cases-prev" aria-label="Предыдущие" type="button">‹</button>
+        <div class="cases-carousel" id="casesCarousel">
+          <article class="case-card">
+            <div class="case-tag">Косметика</div>
+            <h3>Крем для лица, серия</h3>
+            <p class="case-doc">СГР · ТР ТС 009</p>
+            <p class="case-meta">от обращения до реестра · <strong>24 дня</strong></p>
+          </article>
+          <article class="case-card">
+            <div class="case-tag">БАД</div>
+            <h3>Витаминный комплекс</h3>
+            <p class="case-doc">СГР · ТР ТС 021 / 027</p>
+            <p class="case-meta">от обращения до реестра · <strong>28 дней</strong></p>
+          </article>
+          <article class="case-card">
+            <div class="case-tag">Детские товары</div>
+            <h3>Посуда для кормления</h3>
+            <p class="case-doc">Сертификат · ТР ТС 007</p>
+            <p class="case-meta">от обращения до реестра · <strong>12 дней</strong></p>
+          </article>
+          <article class="case-card">
+            <div class="case-tag">Бытовая химия</div>
+            <h3>Средство для стирки</h3>
+            <p class="case-doc">Декларация / СГР</p>
+            <p class="case-meta">от обращения до реестра · <strong>9 дней</strong></p>
+          </article>
+          <article class="case-card">
+            <div class="case-tag">Пищевая</div>
+            <h3>Снековая продукция, партия</h3>
+            <p class="case-doc">Декларация · ТР ТС 021</p>
+            <p class="case-meta">от обращения до реестра · <strong>6 дней</strong></p>
+          </article>
+          <article class="case-card">
+            <div class="case-tag">Текстиль</div>
+            <h3>Постельное бельё</h3>
+            <p class="case-doc">Декларация · ТР ТС 017</p>
+            <p class="case-meta">от обращения до реестра · <strong>5 дней</strong></p>
+          </article>
+          <article class="case-card case-card-placeholder">
+            <div class="case-tag">Одежда</div>
+            <h3>Детская одежда, серия</h3>
+            <p class="case-doc">Сертификат · ТР ТС 007</p>
+            <p class="case-meta">от обращения до реестра · <strong>14 дней</strong></p>
+          </article>
+          <article class="case-card case-card-placeholder">
+            <div class="case-tag">Электроника</div>
+            <h3>Бытовые приборы</h3>
+            <p class="case-doc">Декларация · ТР ТС 004</p>
+            <p class="case-meta">от обращения до реестра · <strong>8 дней</strong></p>
+          </article>
+        </div>
+        <button class="cases-nav cases-next" aria-label="Следующие" type="button">›</button>
       </div>
     </div>
   </section>
@@ -356,16 +379,25 @@
       <p class="section-subtitle">Не услуга «вообще», а понятный сценарий — что нужно именно вам</p>
       <div class="scenarios-grid">
         <a href="#final-form" class="scenario-card">
+          <div class="scenario-img-wrap">
+            <img src="img/scenario-wb.jpg" alt="Wildberries и Ozon" class="scenario-img" width="120" height="120" loading="lazy">
+          </div>
           <h3>Для Wildberries и Ozon</h3>
           <p>Декларации, сертификаты и отказные письма под требования карточки товара. Что просят площадки — закроем одним пакетом.</p>
           <span class="scenario-link">Оставить заявку →</span>
         </a>
         <a href="#final-form" class="scenario-card">
+          <div class="scenario-img-wrap">
+            <img src="img/scenario-truck.jpg" alt="Импортёр" class="scenario-img" width="120" height="120" loading="lazy">
+          </div>
           <h3>Для импортёра</h3>
           <p>Партия или серия, схемы декларирования, протоколы, таможня. Помогаем не «застрять» на границе из‑за документов.</p>
           <span class="scenario-link">Оставить заявку →</span>
         </a>
         <a href="#final-form" class="scenario-card">
+          <div class="scenario-img-wrap">
+            <img src="img/scenario-factory.jpg" alt="Производитель РБ" class="scenario-img" width="120" height="120" loading="lazy">
+          </div>
           <h3>Для производителя РБ</h3>
           <p>Серийный выпуск, анализ производства, полный комплект в реестр. Фиксируем цену и сроки в договоре.</p>
           <span class="scenario-link">Оставить заявку →</span>
@@ -505,4 +537,11 @@
         </div>
       </div>
       <div class="footer-bottom">
-        УНП 193723475 ООО «ПроСерт» не является аккредитованным органом по сертификации продукции, оказывает услуги по сопровождению процедур подтверждения соответст�
+        УНП 193723475 ООО «ПроСерт» не является аккредитованным органом по сертификации продукции, оказывает услуги по сопровождению процедур подтверждения соответствия продукции · <a href="https://sgr-prosert.by/" target="_blank" rel="noopener">sgr-prosert.by</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

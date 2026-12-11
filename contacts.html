@@ -69,14 +69,14 @@
     <div class="container">
       <h2 class="section-title">Контакты и реквизиты</h2>
       <p class="section-subtitle">Свяжитесь удобным способом — отвечаем в рабочие часы за 15 минут</p>
-      <div class="contacts-grid">
-        <div>
+      <div class="contacts-grid contacts-grid-v2">
+        <div class="contact-left">
           <div class="contact-block">
             <h3>Свяжитесь с нами</h3>
-            <p style="margin-bottom:12px;"><strong>Телефон РБ:</strong> <a href="tel:+375298971821" style="color:var(--accent);">+375 (29) 897-18-21</a></p>
-            <p style="margin-bottom:12px;"><strong>Телефон РФ:</strong> <a href="tel:+79869272751" style="color:var(--accent);">+7 (986) 927-27-51</a></p>
-            <p style="margin-bottom:16px;"><strong>Время работы:</strong> Пн–Пт, 9:00 – 18:00 (МСК)</p>
-            <div style="margin-top:20px;">
+            <p style="margin-bottom:10px;"><strong>Телефон РБ:</strong> <a href="tel:+375298971821" style="color:var(--accent);">+375 (29) 897-18-21</a></p>
+            <p style="margin-bottom:10px;"><strong>Телефон РФ:</strong> <a href="tel:+79869272751" style="color:var(--accent);">+7 (986) 927-27-51</a></p>
+            <p style="margin-bottom:14px;"><strong>Время работы:</strong> Пн–Пт, 9:00 – 18:00 (МСК)</p>
+            <div class="messenger-row">
               <a href="https://t.me/SgrProSertBelarus" class="messenger-large msg-tg" target="_blank" rel="noopener">Telegram</a>
               <a href="https://wa.me/375257253423" class="messenger-large msg-wa" target="_blank" rel="noopener">WhatsApp</a>
               <a href="viber://chat?number=%2B375257253423" class="messenger-large msg-vb">Viber</a>
@@ -93,23 +93,35 @@
           </div>
         </div>
         
-        <div class="form-box" style="margin:0;">
-          <h3 style="margin-bottom:20px; font-size:18px; color:var(--text);">Быстрая связь</h3>
-          <form onsubmit="event.preventDefault(); alert('Сообщение отправлено!');">
-            <div class="form-group">
-              <label>Имя</label>
-              <input type="text" class="form-control" required>
+        <div class="contact-right">
+          <div class="form-box form-box-compact">
+            <h3>Быстрая связь</h3>
+            <form onsubmit="event.preventDefault(); alert('Сообщение отправлено!');">
+              <div class="form-group">
+                <label>Имя</label>
+                <input type="text" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>Телефон</label>
+                <input type="tel" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>Сообщение</label>
+                <textarea class="form-control" rows="2" placeholder="Опишите ваш вопрос..."></textarea>
+              </div>
+              <button type="submit" class="btn" style="width:100%;">Отправить</button>
+            </form>
+          </div>
+          <div class="map-card">
+            <div class="map-placeholder">
+              <div class="map-pin">📍</div>
+              <div>
+                <strong>ООО «ПроСерт»</strong>
+                <p>220000, г. Минск,<br>ул. Примерная, д. 1, офис 10</p>
+              </div>
             </div>
-            <div class="form-group">
-              <label>Телефон</label>
-              <input type="tel" class="form-control" required>
-            </div>
-            <div class="form-group">
-              <label>Сообщение</label>
-              <textarea class="form-control" rows="4" placeholder="Опишите ваш вопрос..."></textarea>
-            </div>
-            <button type="submit" class="btn" style="width:100%;">Отправить</button>
-          </form>
+            <a href="https://yandex.ru/maps/?text=Минск%20ул.%20Примерная%201" target="_blank" rel="noopener" class="map-link">Открыть на карте →</a>
+          </div>
         </div>
       </div>
     </div>
@@ -152,4 +164,11 @@
         </div>
       </div>
       <div class="footer-bottom">
-        УНП 193723475 ООО «ПроСерт» не является аккредитованным органом по сертификации продукции, оказывает услуги по сопровождению процедур подтверждения соответст�
+        УНП 193723475 ООО «ПроСерт» не является аккредитованным органом по сертификации продукции, оказывает услуги по сопровождению процедур подтверждения соответствия продукции · <a href="https://sgr-prosert.by/" target="_blank" rel="noopener">sgr-prosert.by</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

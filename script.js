@@ -29,9 +29,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Quiz logic is handled in guide.html (with full result rendering).
-  // Do not override nextQuizStep / prevQuizStep here.
-
   // Smooth scroll for anchors
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
@@ -42,12 +39,35 @@ document.addEventListener('DOMContentLoaded', () => {
       if (target) target.scrollIntoView({ behavior: 'smooth' });
     });
   });
+
+  // Entrance animations for hero and cards
+  if ('IntersectionObserver' in window) {
+    const animObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          animObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.service-card, .scenario-card, .case-card, .step-card, .advantage-card, .widget, .hero-grid > div, .doc-mock').forEach(el => {
+      el.classList.add('anim-ready');
+      animObserver.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.anim-ready').forEach(el => el.classList.add('in-view'));
+  }
 });
 
 // Mobile nav
 function toggleMobileNav() {
   const nav = document.getElementById('mobileNav');
-  if (nav) nav.classList.toggle('open');
+  if (!nav) return;
+  const isOpen = nav.classList.toggle('open');
+  document.body.classList.toggle('nav-open', isOpen);
+  // Prevent body scroll when menu open
+  document.body.style.overflow = isOpen ? 'hidden' : '';
 }
 
 // Close mobile nav on overlay click
@@ -55,17 +75,22 @@ document.addEventListener('click', (e) => {
   const nav = document.getElementById('mobileNav');
   if (nav && nav.classList.contains('open') && e.target === nav) {
     nav.classList.remove('open');
+    document.body.classList.remove('nav-open');
+    document.body.style.overflow = '';
   }
 });
 
-// Появление карточек услуг при прокрутке
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver(list => list.forEach(x => {
-    if (x.isIntersecting) { x.target.classList.remove('wait'); io.unobserve(x.target); }
-  }));
-  document.querySelectorAll('.service-card').forEach(c => { c.classList.add('wait'); io.observe(c); });
-}
-
+// Close on Escape
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const nav = document.getElementById('mobileNav');
+    if (nav && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      document.body.classList.remove('nav-open');
+      document.body.style.overflow = '';
+    }
+  }
+});
 
 // Dropdown: click to open (works on touch + desktop)
 document.querySelectorAll('.nav-dropdown > a').forEach(trigger => {
@@ -83,23 +108,62 @@ document.addEventListener('click', function(e) {
   }
 });
 
-
-// Hide contacts bar on mobile when scrolling down
+// Smooth hide of header-top (phones + logo) on scroll — no jerks
 (function () {
   const header = document.querySelector('.header');
   if (!header) return;
-  let lastY = 0;
+  let ticking = false;
   const onScroll = () => {
-    const y = window.scrollY || window.pageYOffset;
-    if (window.innerWidth <= 992) {
-      if (y > 40) header.classList.add('scrolled');
-      else header.classList.remove('scrolled');
-    } else {
-      header.classList.remove('scrolled');
-    }
-    lastY = y;
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY || window.pageYOffset;
+      if (window.innerWidth <= 992) {
+        if (y > 30) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      } else {
+        header.classList.remove('scrolled');
+      }
+      ticking = false;
+    });
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
   onScroll();
+})();
+
+
+// Cases carousel
+(function () {
+  const track = document.getElementById('casesCarousel');
+  if (!track) return;
+  const prev = document.querySelector('.cases-prev');
+  const next = document.querySelector('.cases-next');
+  const card = track.querySelector('.case-card');
+  if (!card) return;
+
+  const scrollBy = () => {
+    const gap = 16;
+    return card.offsetWidth + gap;
+  };
+
+  const updateButtons = () => {
+    if (!prev || !next) return;
+    prev.disabled = track.scrollLeft <= 4;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  };
+
+  if (prev) prev.addEventListener('click', () => {
+    track.scrollBy({ left: -scrollBy(), behavior: 'smooth' });
+  });
+  if (next) next.addEventListener('click', () => {
+    track.scrollBy({ left: scrollBy(), behavior: 'smooth' });
+  });
+
+  track.addEventListener('scroll', updateButtons, { passive: true });
+  window.addEventListener('resize', updateButtons);
+  updateButtons();
 })();
