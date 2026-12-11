@@ -169,19 +169,44 @@ document.addEventListener('click', function(e) {
 })();
 
 
-// Document samples carousel
+// Document samples carousel — load next image only when needed
 (function () {
   const track = document.getElementById('docCarousel');
   if (!track) return;
   const prev = document.querySelector('.doc-prev');
   const next = document.querySelector('.doc-next');
-  const slides = track.querySelectorAll('.doc-slide');
+  const slides = Array.from(track.querySelectorAll('.doc-slide'));
   if (!slides.length) return;
 
-  const go = (dir) => {
+  let index = 0;
+
+  function loadSlide(i) {
+    if (i < 0 || i >= slides.length) return;
+    const img = slides[i].querySelector('img');
+    if (img && img.dataset.src && !img.dataset.loaded) {
+      img.src = img.dataset.src;
+      img.dataset.loaded = '1';
+    }
+  }
+
+  function goTo(i) {
+    if (i < 0 || i >= slides.length) return;
+    index = i;
+    loadSlide(index);
+    // preload neighbour
+    loadSlide(index + 1);
+    loadSlide(index - 1);
     const w = track.clientWidth;
-    track.scrollBy({ left: dir * w, behavior: 'smooth' });
-  };
-  if (prev) prev.addEventListener('click', () => go(-1));
-  if (next) next.addEventListener('click', () => go(1));
+    track.scrollTo({ left: index * w, behavior: 'smooth' });
+    if (prev) prev.disabled = index === 0;
+    if (next) next.disabled = index === slides.length - 1;
+  }
+
+  if (prev) prev.addEventListener('click', () => goTo(index - 1));
+  if (next) next.addEventListener('click', () => goTo(index + 1));
+
+  // init
+  loadSlide(0);
+  loadSlide(1); // optional: preload second for faster first click
+  if (prev) prev.disabled = true;
 })();
