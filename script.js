@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-    document.querySelectorAll('.service-card, .scenario-card, .case-card, .step-card, .advantage-card, .widget, .hero-grid > div, .doc-mock').forEach(el => {
+    document.querySelectorAll('.service-card, .scenario-card, .step-card, .advantage-card, .widget, .hero-grid > div').forEach(el => {
       el.classList.add('anim-ready');
       animObserver.observe(el);
     });
@@ -61,36 +61,32 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Mobile nav
+function setMobileNav(open) {
+  const nav = document.getElementById('mobileNav');
+  const btn = document.getElementById('burgerBtn');
+  if (!nav) return;
+  nav.classList.toggle('open', open);
+  document.body.classList.toggle('nav-open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
 function toggleMobileNav() {
   const nav = document.getElementById('mobileNav');
   if (!nav) return;
-  const isOpen = nav.classList.toggle('open');
-  document.body.classList.toggle('nav-open', isOpen);
-  // Prevent body scroll when menu open
-  document.body.style.overflow = isOpen ? 'hidden' : '';
+  setMobileNav(!nav.classList.contains('open'));
 }
-
-// Close mobile nav on overlay click
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.getElementById('burgerBtn');
+  if (btn) btn.addEventListener('click', (e) => { e.stopPropagation(); toggleMobileNav(); });
+});
+// Close on overlay click
 document.addEventListener('click', (e) => {
   const nav = document.getElementById('mobileNav');
-  if (nav && nav.classList.contains('open') && e.target === nav) {
-    nav.classList.remove('open');
-    document.body.classList.remove('nav-open');
-    document.body.style.overflow = '';
-  }
+  if (nav && nav.classList.contains('open') && e.target === nav) setMobileNav(false);
 });
-
-// Close on Escape
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    const nav = document.getElementById('mobileNav');
-    if (nav && nav.classList.contains('open')) {
-      nav.classList.remove('open');
-      document.body.classList.remove('nav-open');
-      document.body.style.overflow = '';
-    }
-  }
-});
+// Close on Escape or when resized to desktop
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMobileNav(false); });
+window.addEventListener('resize', () => { if (window.innerWidth > 992) setMobileNav(false); });
 
 // Dropdown: click to open (works on touch + desktop)
 document.querySelectorAll('.nav-dropdown > a').forEach(trigger => {
@@ -169,7 +165,7 @@ document.addEventListener('click', function(e) {
 })();
 
 
-// Document samples carousel — load next image only when needed
+// Document samples carousel — swipe + buttons, images load before they are needed
 (function () {
   const track = document.getElementById('docCarousel');
   if (!track) return;
@@ -188,25 +184,52 @@ document.addEventListener('click', function(e) {
       img.dataset.loaded = '1';
     }
   }
+  function loadAll() { slides.forEach((_, i) => loadSlide(i)); }
+
+  function updateButtons() {
+    if (prev) prev.disabled = index === 0;
+    if (next) next.disabled = index === slides.length - 1;
+  }
 
   function goTo(i) {
     if (i < 0 || i >= slides.length) return;
     index = i;
-    loadSlide(index);
-    // preload neighbour
-    loadSlide(index + 1);
-    loadSlide(index - 1);
-    const w = track.clientWidth;
-    track.scrollTo({ left: index * w, behavior: 'smooth' });
-    if (prev) prev.disabled = index === 0;
-    if (next) next.disabled = index === slides.length - 1;
+    loadSlide(index - 1); loadSlide(index); loadSlide(index + 1);
+    track.scrollTo({ left: index * track.clientWidth, behavior: 'smooth' });
+    updateButtons();
   }
 
   if (prev) prev.addEventListener('click', () => goTo(index - 1));
   if (next) next.addEventListener('click', () => goTo(index + 1));
 
-  // init
-  loadSlide(0);
-  loadSlide(1); // optional: preload second for faster first click
-  if (prev) prev.disabled = true;
+  // keep index in sync when the user swipes with a finger
+  let raf = null;
+  track.addEventListener('scroll', () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = null;
+      const i = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+      if (i !== index) {
+        index = Math.max(0, Math.min(slides.length - 1, i));
+        loadSlide(index - 1); loadSlide(index); loadSlide(index + 1);
+        updateButtons();
+      }
+    });
+  }, { passive: true });
+  window.addEventListener('resize', () => {
+    track.scrollTo({ left: index * track.clientWidth, behavior: 'auto' });
+  });
+
+  // load every slide shortly before the block scrolls into view (files are small)
+  loadSlide(0); loadSlide(1);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some(e => e.isIntersecting)) { loadAll(); io.disconnect(); }
+    }, { rootMargin: '400px 0px' });
+    io.observe(track);
+  } else {
+    loadAll();
+  }
+  track.addEventListener('touchstart', loadAll, { once: true, passive: true });
+  updateButtons();
 })();

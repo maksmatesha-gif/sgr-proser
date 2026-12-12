@@ -43,7 +43,7 @@
           <a href="contacts.html">Контакты</a>
         </nav>
         <a href="index.html#final-form" class="btn btn-sm">Подобрать документ</a>
-        <button class="burger" aria-label="Меню" onclick="toggleMobileNav()">
+        <button class="burger" type="button" id="burgerBtn" aria-label="Меню" aria-controls="mobileNav" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -116,7 +116,7 @@
 
           <div class="content-block">
             <h2>СГР или Декларация ТР ТС: в чем разница</h2>
-            <table class="compare-table">
+            <div class="table-scroll"><table class="compare-table">
               <thead>
                 <tr>
                   <th>Критерий</th>
@@ -151,7 +151,7 @@
                   <td>От 1 года до 5 лет</td>
                 </tr>
               </tbody>
-            </table>
+            </table></div>
           </div>
 
           <div class="content-block">
