@@ -2324,3 +2324,43 @@ section { padding: 80px 0; }
 /* wide tables scroll inside their own box instead of widening the page */
 .table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .table-scroll .compare-table { min-width: 520px; }
+
+/* Consent checkbox, form status, policy page */
+.consent { margin: 4px 0 16px; }
+.consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 12.5px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.form-group .consent-label, .consent .consent-label { margin-bottom: 0; }
+.consent-label input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.consent-label a { color: var(--accent); text-decoration: underline; }
+.form-status { margin-top: 12px; font-size: 14px; line-height: 1.5; }
+.form-status:empty { display: none; }
+.form-status.ok { color: #0f766e; }
+.form-status.err { color: #b42318; }
+.form button[disabled], form button[disabled] { opacity: .65; cursor: wait; }
+.footer-legal { margin-bottom: 8px; }
+.footer-legal a { text-decoration: underline; }
+.policy-wrap { max-width: 860px; margin: 0 auto; }
+.policy-meta { color: var(--text-muted); font-size: 14px; margin-bottom: 28px; }
+.policy-table-wrap { overflow-x: auto; margin: 14px 0 20px; }
+.policy-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
+.policy-table th, .policy-table td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; line-height: 1.5; }
+.policy-table th { background: var(--violet-mist); color: var(--primary); font-weight: 600; }
+mark.todo { background: #fff3bf; color: #664d03; padding: 0 4px; border-radius: 3px; }
+
+.map-embed { display: block; width: 100%; height: 280px; border: 0; }
+@media (max-width: 600px) { .map-embed { height: 240px; } }

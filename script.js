@@ -233,3 +233,49 @@ document.addEventListener('click', function(e) {
   track.addEventListener('touchstart', loadAll, { once: true, passive: true });
   updateButtons();
 })();
+
+// Web3Forms: отправка заявок без перезагрузки страницы
+(function () {
+  var forms = document.querySelectorAll('form.js-web3form');
+  if (!forms.length) return;
+  forms.forEach(function (form) {
+    var status = form.querySelector('.form-status');
+    var btn = form.querySelector('button[type="submit"]');
+    function say(text, cls) {
+      if (!status) return;
+      status.textContent = text;
+      status.className = 'form-status ' + (cls || '');
+    }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var fd = new FormData(form);
+      fd.set('page_url', location.href);
+      fd.set('consent_time', new Date().toISOString());
+      try {
+        if (typeof selectedCat !== 'undefined' && selectedCat) fd.set('quiz_category', selectedCat);
+        if (typeof selectedOrigin !== 'undefined' && selectedOrigin) fd.set('quiz_origin', selectedOrigin);
+        if (typeof selectedProto !== 'undefined' && selectedProto) fd.set('quiz_protocols', selectedProto);
+      } catch (err) {}
+      var origText = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Отправляем…'; }
+      say('', '');
+      fetch(form.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: fd
+      }).then(function (r) { return r.json(); }).then(function (data) {
+        if (data && data.success) {
+          say(form.getAttribute('data-success') || 'Спасибо! Заявка отправлена.', 'ok');
+          form.reset();
+        } else {
+          throw new Error((data && data.message) || 'error');
+        }
+      }).catch(function () {
+        say('Не удалось отправить заявку. Попробуйте ещё раз или позвоните: +375 (29) 897-18-21.', 'err');
+      }).then(function () {
+        if (btn) { btn.disabled = false; btn.textContent = origText; }
+      });
+    });
+  });
+})();

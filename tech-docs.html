@@ -45,21 +45,22 @@
     <div class="container">
       <div class="header-top">
         <div class="header-top-left">Центр сертификации и госрегистрации · с 2017 года</div>
-        <a href="index.html" class="header-top-logo" aria-label="ПроСерт">
+        <a href="/" class="header-top-logo" aria-label="ПроСерт">
           <img src="img/logo.png" alt="ПроСерт" width="56" height="56">
         </a>
         <div class="header-contacts">
-          <a href="tel:+375298971821">+375 (29) 897-18-21 (РБ)</a>
-          <a href="tel:+79869272751">+7 (986) 927-27-51 (РФ)</a>
+          <a href="tel:+375298971821">+375 (29) 897-18-21</a>
+          <a href="tel:+375257253423">+375 (25) 725-34-23</a>
+          <a href="mailto:info@prosertificat.ru">info@prosertificat.ru</a>
           <div class="social-icons">
             <a href="https://t.me/SgrProSertBelarus" title="Telegram" target="_blank" rel="noopener">Telegram</a>
-            <a href="https://wa.me/375257253423" title="WhatsApp" target="_blank" rel="noopener">WhatsApp</a>
-            <a href="viber://chat?number=%2B375257253423" title="Viber">Viber</a>
+            <a href="https://wa.me/375298971821" title="WhatsApp" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="viber://chat?number=%2B375298971821" title="Viber">Viber</a>
           </div>
         </div>
       </div>
       <div class="header-main">
-        <a href="index.html" class="logo"><span class="logo-name">ПроСерт</span><span class="logo-sub">Центр сертификации и госрегистрации · с 2017 года</span></a>
+        <a href="/" class="logo"><span class="logo-name">ПроСерт</span><span class="logo-sub">Центр сертификации и госрегистрации · с 2017 года</span></a>
         <nav class="nav">
           <div class="nav-dropdown">
             <a href="#">Услуги ▾</a>
@@ -75,7 +76,7 @@
           <a href="prices.html">Цены</a>
           <a href="contacts.html">Контакты</a>
         </nav>
-        <a href="index.html#final-form" class="btn btn-sm">Подобрать документ</a>
+        <a href="/#final-form" class="btn btn-sm">Подобрать документ</a>
         <button class="burger" type="button" id="burgerBtn" aria-label="Меню" aria-controls="mobileNav" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -94,7 +95,7 @@
       <a href="guide.html" onclick="toggleMobileNav()">Гид по документам</a>
       <a href="prices.html" onclick="toggleMobileNav()">Цены</a>
       <a href="contacts.html" onclick="toggleMobileNav()">Контакты</a>
-      <a href="index.html#final-form" class="btn" style="margin-top:20px;width:100%;" onclick="toggleMobileNav()">Подобрать документ</a>
+      <a href="/#final-form" class="btn" style="margin-top:20px;width:100%;" onclick="toggleMobileNav()">Подобрать документ</a>
     </div>
   </div>
 
@@ -170,25 +171,37 @@
       <h2 class="section-title">Нужен точный расчет?</h2>
       <p class="section-subtitle">Оставьте заявку — эксперт ответит в течение 15 минут</p>
       <div class="form-box">
-        <form onsubmit="event.preventDefault(); alert('Заявка отправлена! Мы свяжемся с вами в течение 15 минут.');">
+        <form action="https://api.web3forms.com/submit" method="POST" class="js-web3form" data-success="Спасибо! Заявка отправлена. Мы свяжемся с вами в ближайшее время.">
+          <input type="hidden" name="access_key" value="51bf07ef-7ce5-4613-a069-d042d28191cc">
+          <input type="hidden" name="subject" value="Заявка с сайта: Техническая документация: ТУ, паспорта, инструкции">
+          <input type="hidden" name="from_name" value="Сайт prosertifikat.by">
+          <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" style="display:none">
+
           <div class="form-group">
             <label>Ваше имя</label>
-            <input type="text" class="form-control" placeholder="Иван Иванов" required>
+            <input type="text" name="name" class="form-control" placeholder="Иван Иванов" required>
           </div>
           <div class="form-group">
             <label>Телефон (РБ или РФ)</label>
-            <input type="tel" class="form-control" placeholder="+375 (__) ___-__-__" required>
+            <input type="tel" name="phone" class="form-control" placeholder="+375 (__) ___-__-__" required>
           </div>
           <div class="form-group">
             <label>Предпочтительный способ связи</label>
             <div class="messenger-group">
-              <label class="messenger-option"><input type="radio" name="msg" value="tg" checked> Telegram</label>
-              <label class="messenger-option"><input type="radio" name="msg" value="wa"> WhatsApp</label>
-              <label class="messenger-option"><input type="radio" name="msg" value="vb"> Viber</label>
-              <label class="messenger-option"><input type="radio" name="msg" value="call"> Звонок</label>
+              <label class="messenger-option"><input type="radio" name="messenger" value="tg" checked> Telegram</label>
+              <label class="messenger-option"><input type="radio" name="messenger" value="wa"> WhatsApp</label>
+              <label class="messenger-option"><input type="radio" name="messenger" value="vb"> Viber</label>
+              <label class="messenger-option"><input type="radio" name="messenger" value="call"> Звонок</label>
             </div>
           </div>
+          <div class="consent">
+            <label class="consent-label">
+              <input type="checkbox" name="consent" value="yes" required>
+              <span>Я ознакомлен(а) с <a href="politika-konfidencialnosti.html" target="_blank" rel="noopener">Политикой в отношении обработки персональных данных</a> и даю <a href="politika-konfidencialnosti.html#consent" target="_blank" rel="noopener">согласие</a> ООО «ПроСерт» на обработку моих персональных данных для обработки заявки</span>
+            </label>
+          </div>
           <button type="submit" class="btn" style="width:100%;">Узнать цену и сроки</button>
+          <div class="form-status" role="status" aria-live="polite"></div>
         </form>
       </div>
     </div>
@@ -198,7 +211,7 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <a href="index.html" class="footer-brand" aria-label="ПроСерт — на главную">
+          <a href="/" class="footer-brand" aria-label="ПроСерт — на главную">
             <img src="img/logo.png" alt="" width="40" height="42">
             <span>ПроСерт</span>
           </a>
@@ -218,19 +231,22 @@
           <a href="guide.html">Гид по документам</a>
           <a href="prices.html">Цены</a>
           <a href="contacts.html">Контакты</a>
+          <a href="politika-konfidencialnosti.html">Политика конфиденциальности</a>
         </div>
         <div>
           <h4>Контакты</h4>
-          <a href="tel:+375298971821">+375 (29) 897-18-21 (РБ)</a>
-          <a href="tel:+79869272751">+7 (986) 927-27-51 (РФ)</a>
+          <a href="tel:+375298971821">+375 (29) 897-18-21</a>
+          <a href="tel:+375257253423">+375 (25) 725-34-23</a>
+          <a href="mailto:info@prosertificat.ru">info@prosertificat.ru</a>
           <div class="messenger-btns" style="margin-top:12px;">
-            <a href="https://wa.me/375257253423" class="wa" target="_blank" rel="noopener">WhatsApp</a>
-            <a href="viber://chat?number=%2B375257253423" class="vb">Viber</a>
+            <a href="https://wa.me/375298971821" class="wa" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="viber://chat?number=%2B375298971821" class="vb">Viber</a>
             <a href="https://t.me/SgrProSertBelarus" class="tg" target="_blank" rel="noopener">Telegram</a>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
+        <div class="footer-legal"><a href="politika-konfidencialnosti.html">Политика в отношении обработки персональных данных</a></div>
         УНП 193723475 ООО «ПроСерт» не является аккредитованным органом по сертификации продукции, оказывает услуги по сопровождению процедур подтверждения соответствия продукции · <a href="https://sgr-prosert.by/" target="_blank" rel="noopener">sgr-prosert.by</a>
       </div>
     </div>
