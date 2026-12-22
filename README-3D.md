@@ -13,10 +13,9 @@ CSS:
 
 JS (перед </body>):
 
-    <script type="module" src="js/hero3d.js"></script>
+    <script defer src="js/hero3d.js"></script>
 
-Проверка на компьютере: ES-модули не работают при открытии файла двойным кликом.
-В папке сайта выполните `python -m http.server 8000` и откройте http://localhost:8000
+Работает и при открытии index.html двойным кликом (нужен интернет).
 
 Настройки в js/hero3d.js: размер бланка (W, H, D), орбиты (массив orbits), сила наклона (doc.rotation.set).
 Three.js 0.170.0 загружается с cdn.jsdelivr.net, сборка не нужна.

@@ -1,13 +1,15 @@
 /**
  * «ПроСерт»: интерактивный 3D-сертификат ЕАЭС в <canvas id="hero-3d-canvas">.
- * Подключение: <script type="module" src="js/hero3d.js"></script>
+ * Подключение: <script defer src="js/hero3d.js"></script>
  */
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js';
+let THREE;
 
+{
 const canvas = document.getElementById('hero-3d-canvas');
 if (canvas) {
-  try { init(canvas); }
-  catch (e) { console.warn('3D-сцена недоступна:', e); canvas.style.display = 'none'; }
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js')
+    .then((lib) => { THREE = lib; init(canvas); })
+    .catch((e) => { console.warn('3D-сцена недоступна:', e); canvas.style.display = 'none'; });
 }
 
 function init(canvas) {
@@ -234,4 +236,5 @@ function drawFace(g) {
     line(160, y + 44, w, 30, '#3d4658');
   });
   [520, 440, 480].forEach((w, i) => line(160, 1650 + i * 80, w, 18, '#8b93a3'));
+}
 }
