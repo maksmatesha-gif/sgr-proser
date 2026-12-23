@@ -26,7 +26,7 @@
     e.preventDefault();
     const event = new CustomEvent('prosert:contract-sample', { bubbles: true, cancelable: true });
     if (card.dispatchEvent(event)) {
-      document.getElementById('final-form')?.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
+      (document.getElementById('final-form') || document.querySelector('.form-box'))?.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
     }
   });
 

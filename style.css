@@ -2431,5 +2431,16 @@ a, button, label, summary { touch-action: manipulation; }
   .hero-3d { order: 2; height: 320px; margin-top: 16px; }
 }
 
-/* GIF-логотип крупнее своего места: при увеличении выходит за его границы */
-.header-top-logo picture img { width: 72px; height: 72px; max-width: none; margin: -8px; position: relative; z-index: 2; }
+/* Логотипы: значок в шапке крупнее, анимация в подвале */
+.header-top-logo img { width: 72px; height: 72px; max-width: none; margin: -6px 0; }
+.footer a.footer-brand img { width: 84px; height: 72px; }
+
+/* Контакты: карточка гарантий слева от карты, края выровнены */
+.contacts-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 16px; }
+.contacts-row2 > * { min-width: 0; }
+.contacts-row2 .prosert-trust-card-wrap { margin: 0; max-width: none; }
+.contacts-row2 .map-card { display: flex; flex-direction: column; }
+.contacts-row2 .map-embed { flex: 1 0 280px; }
+.contacts-grid-v2 { align-items: stretch; }
+.contact-left > :last-child, .contact-right > :last-child { flex: 1; }
+@media (max-width: 992px) { .contacts-row2 { grid-template-columns: minmax(0, 1fr); } }
