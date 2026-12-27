@@ -2444,3 +2444,10 @@ a, button, label, summary { touch-action: manipulation; }
 .contacts-grid-v2 { align-items: stretch; }
 .contact-left > :last-child, .contact-right > :last-child { flex: 1; }
 @media (max-width: 992px) { .contacts-row2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Телефон: вся шапка помещается, номера не обрезаются, логотип прежний */
+@media (max-width: 992px) {
+  .header:not(.scrolled) .header-top { max-height: 360px; padding: 10px 0 12px; }
+  .header-contacts { row-gap: 8px; }
+  .header-contacts a[href^="tel:"] { font-size: 15px; line-height: 1.8; white-space: nowrap; }
+}
