@@ -1,5 +1,14 @@
 (function(){
-if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{
+  // свёрнутое приложение: при возвращении проверяем обновления
+  let hidden=0;
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){hidden=Date.now();return}
+    reg.update().catch(()=>{});
+    const typing=[...document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]),textarea')].some(i=>i.value);
+    if(hidden&&Date.now()-hidden>30*60*1000&&navigator.onLine&&!typing)location.reload();
+  });
+}).catch(()=>{}));
 const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(app){
   const I={'./':['Главная','M4 11 12 4l8 7v9H4z'],'sgr.html':['СГР','M12 3l8 3v5c0 5-3 8-8 10-5-2-8-5-8-10V6z'],'guide.html':['Подбор','M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5'],'prices.html':['Цены','M4 5h16v14H4zM8 10h8M8 14h5'],'contacts.html':['Контакты','M4 5h16v12H10l-5 4v-4H4z']};

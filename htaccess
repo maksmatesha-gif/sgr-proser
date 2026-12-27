@@ -38,3 +38,11 @@ RewriteRule ^index\.html$ / [R=301,L]
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set X-Frame-Options "SAMEORIGIN"
 </IfModule>
+
+# PWA: служебные файлы всегда проверяются на обновление
+<IfModule mod_headers.c>
+  <FilesMatch "^(sw\.js|pwa\.js|manifest\.webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+AddType application/manifest+json .webmanifest
